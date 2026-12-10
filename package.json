@@ -13,7 +13,7 @@
   "dependencies": {
     "dompurify": "3.5.1",
     "foundation-sites": "6.9.0",
-    "glob": "14.0.6",
+    "glob": "15.0.0",
     "hamburgers": "1.2.1",
     "jquery": "4.1.0",
     "liquidjs": "10.30.0",
