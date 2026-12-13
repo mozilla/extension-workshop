@@ -362,7 +362,7 @@ See the [build reference guide](/documentation/develop/web-ext-command-reference
 
 <section id="sign-and-submit-for-publication"></section>
 
-## Sign and submit your extension for publication
+### Sign and submit your extension for publication
 
 When you have confirmed that your extension works as expected, you can publish it on [addons.mozilla.org](https://addons.mozilla.org/). You can do this using the website or  `web-ext sign`. To use `web-ext sign` you need to:
 
