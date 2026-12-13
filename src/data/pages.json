@@ -733,6 +733,32 @@
                 ]
               },
               {
+                "title": "Add-on Policies for Enterprise Add-ons",
+                "url": "/documentation/publish/add-on-policies-for-enterprise/",
+                "subpageitems": [
+                  {
+                    "title": "Preamble",
+                    "id": "preamble"
+                  },
+                  {
+                    "title": "Distribution",
+                    "id": "distribution"
+                  },
+                  {
+                    "title": "Content",
+                    "id": "content"
+                  },
+                  {
+                    "title": "Submission Guidelines",
+                    "id": "submission-guidelines"
+                  },
+                  {
+                    "title": "Security, Compliance and Blocking",
+                    "id": "security-compliance-and-blocking"
+                  }
+                ]
+              },
+              {
                 "title": "Add-on Policies FAQ",
                 "url": "/documentation/publish/add-on-policies-faq/",
                 "subpageitems": [
@@ -775,8 +801,8 @@
                     "id": "privacy-policy"
                   },
                   {
-                    "title": "4. Distribution, certificates, & review process",
-                    "id": "distribution-certificates-and-review-process"
+                    "title": "4. Distribution, certificates, & Policies and Review",
+                    "id": "distribution-certificates-and-policies-and-review"
                   },
                   {
                     "title": "5. Your obligations",
@@ -800,7 +826,7 @@
                   },
                   {
                     "title": "10. Release; indemnification",
-                    "id": "release-idemnification"
+                    "id": "release-indemnification"
                   },
                   {
                     "title": "11. General legal terms",
