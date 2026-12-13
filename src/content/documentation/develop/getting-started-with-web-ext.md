@@ -10,6 +10,7 @@ contributors:
     Jamesllllllllll,
     Sheppy,
     TimWitzdam,
+    aaronanish-t,
     andrewtruongmoz,
     ankushduacodes,
     arai,
@@ -27,8 +28,8 @@ contributors:
     wbamberg,
     willdurand
   ]
-last_updated_by: inan-hira
-date: 2025-09-25
+last_updated_by: aaronanish-t
+date: 2026-12-05
 ---
 
 <!-- Page Hero Banner -->
@@ -371,7 +372,7 @@ When you have confirmed that your extension works as expected, you can publish i
 
 #### Create your metadata file
 
-Metadata is required for the first version of an extension listed on AMO. This metadata can include any of the properties of the [addons.mozilla.org add-on API Create request JSON object](https://mozilla.github.io/addons-server/topics/api/addons.html#create). However, the`"categories"` and `"summary"` properties must be provided.
+Metadata is required for the first version of an extension listed on AMO. This metadata can include any of the properties of the [addons.mozilla.org add-on API Create request JSON object](https://mozilla.github.io/addons-server/topics/api/addons.html#create). However, the `"categories"` and `"summary"` properties must be provided, and the `"version"` object must include a license: either `"license"` with the slug of a [predefined license](https://mozilla.github.io/addons-server/topics/api/licenses.html), or `"custom_license"`. Without a license, `web-ext sign` fails with an error saying that a license is required for listed versions.
 
 For example:
 
