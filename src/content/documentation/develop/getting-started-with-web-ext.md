@@ -29,7 +29,7 @@ contributors:
     willdurand
   ]
 last_updated_by: aaronanish-t
-date: 2026-12-05
+ate: 2026-12-05
 ---
 
 <!-- Page Hero Banner -->
@@ -372,7 +372,16 @@ When you have confirmed that your extension works as expected, you can publish i
 
 #### Create your metadata file
 
-Metadata is required for the first version of an extension listed on AMO. This metadata can include any of the properties of the [addons.mozilla.org add-on API Create request JSON object](https://mozilla.github.io/addons-server/topics/api/addons.html#create). However, the `"categories"` and `"summary"` properties must be provided, and the `"version"` object must include a license: either `"license"` with the slug of a [predefined license](https://mozilla.github.io/addons-server/topics/api/licenses.html), or `"custom_license"`. Without a license, `web-ext sign` fails with an error saying that a license is required for listed versions.
+Metadata is required for the first version of an extension listed on AMO. This metadata can include any of the properties of the [addons.mozilla.org add-on API Create request JSON object](https://mozilla.github.io/addons-server/topics/api/addons.html#create). It must include:
+
+- `"categories"`: the categories to list the extension in, for each application it supports. See the [list of category slugs](https://mozilla.github.io/addons-server/topics/api/categories.html#category-list).
+- a license for the version, as either:
+  - `"version": { "license": "<slug>" }`, using a slug from the [list of extension licenses](https://mozilla.github.io/addons-server/topics/api/licenses.html#license-list-extension), such as `"MPL-2.0"`, or
+  - `"version": { "custom_license": { "name": { "en-US": "…" }, "text": { "en-US": "…" } } }`, for a license that isn't in the list.
+
+  Provide `"license"` or `"custom_license"`, not both.
+
+The `"name"` and `"summary"` properties are optional. If they aren't provided, the values of `"name"` and `"description"` in the extension's manifest.json file are used.
 
 For example:
 
