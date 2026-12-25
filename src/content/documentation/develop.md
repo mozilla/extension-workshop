@@ -4,9 +4,9 @@ title: Create extensions for Firefox and Firefox for Android
 description: Deep dive into developing Firefox extensions. Get guides on Manifest V3, cross-browser porting, security best practices, and debugging tools for your add-ons.
 permalink: /documentation/develop/
 tags: []
-contributors: [caitmuenster, rebloor]
-last_updated_by: rebloor
-date: 2026-08-05
+contributors: [caitmuenster, rebloor, Dhruv-xetsef]
+last_updated_by: Dhruv-xetsef
+date: 2026-12-25
 ---
 
 <!-- Overview Page Hero Banner -->
@@ -78,8 +78,6 @@ The web-ext tool can help you by:
 {% capture col_2_content %}
 
 Having an exceptional user experience is crucial to attracting, and retaining, users of your extension.
-
-[RememBear](https://addons.mozilla.org/firefox/addon/remembear-app/) is a great example of an extension with an outstanding user experience.
 
 {% endcapture %}
 {% include modules/two-column.liquid,
