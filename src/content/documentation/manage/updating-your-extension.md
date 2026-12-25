@@ -15,9 +15,10 @@ contributors:
     rolfedh,
     wbamberg,
     kmaglione,
+    Dhruv-xetsef,
   ]
-last_updated_by: Wulf
-date: 2019-06-20 01:44:23
+last_updated_by: Dhruv-xetsef
+date: 2026-12-25
 ---
 
 <!-- Page Hero Banner -->
@@ -103,6 +104,38 @@ Once an extension is installed, Firefox continues using the `update_url` from th
 {% endcapture %}
 {% include modules/one-column.liquid,
     id: "enable-update"
+    content: content
+%}
+
+{% capture content %}
+
+### Update URL placeholders
+
+To pass information about an update check to your server, include placeholders in the `update_url` query string. Firefox replaces them before requesting the update manifest. They are optional. For example:
+
+```json
+"update_url": "https://example.com/updates.json?version=%ITEM_VERSION%&firefox=%APP_VERSION%"
+```
+
+| Placeholder              | Value                                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------------- |
+| `%REQ_VERSION%`          | The update request format version, currently `2`.                                        |
+| `%ITEM_ID%`              | The add-on ID.                                                                           |
+| `%ITEM_VERSION%`         | The installed add-on version.                                                            |
+| `%ITEM_MAXAPPVERSION%`   | The add-on's maximum compatible application version, if available.                       |
+| `%ITEM_STATUS%`          | Whether the add-on is enabled, plus incompatibility and blocklist flags when applicable. |
+| `%APP_ID%`               | The application ID.                                                                      |
+| `%APP_VERSION%`          | The application version for which updates are requested.                                 |
+| `%APP_OS%`               | The application's operating system identifier.                                           |
+| `%APP_ABI%`              | The application's binary interface identifier.                                           |
+| `%APP_LOCALE%`           | The application locale.                                                                  |
+| `%CURRENT_APP_VERSION%`  | The version of the currently running application.                                        |
+| `%UPDATE_TYPE%`          | A numeric bitmask describing the reason for the update check and what it requests.       |
+| `%COMPATIBILITY_MODE%`   | The compatibility check mode, one of `normal`, `strict`, or `ignore`.                    |
+
+{% endcapture %}
+{% include modules/one-column.liquid,
+    id: "update-url-placeholders"
     content: content
 %}
 
