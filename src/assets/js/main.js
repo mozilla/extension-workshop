@@ -1103,8 +1103,11 @@ jQuery(document).ready(function ($) {
         console.error('Search Error: ' + e.message);
       }
       var num = result.length && query != '' ? result.length : 0;
-      var query_output =
-        num + ' ' + $container.data('message') + ' "' + query + '"';
+      var message =
+        num === 1 && $container.data('message-singular')
+          ? $container.data('message-singular')
+          : $container.data('message');
+      var query_output = num + ' ' + message + ' "' + query + '"';
       var $title = $('<h2 class="no-underline"></h2>');
 
       data.then(function (loaded_data) {
