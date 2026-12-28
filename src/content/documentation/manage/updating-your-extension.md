@@ -114,24 +114,41 @@ Once an extension is installed, Firefox continues using the `update_url` from th
 To pass information about an update check to your server, include placeholders in the `update_url` query string. Firefox replaces them before requesting the update manifest. They are optional. For example:
 
 ```json
-"update_url": "https://example.com/updates.json?version=%ITEM_VERSION%&firefox=%APP_VERSION%"
+"update_url": "https://example.com/updates.json?version=%ITEM_VERSION%&firefox=%APP_VERSION%&status=%ITEM_STATUS%&updateType=%UPDATE_TYPE%&compatMode=%COMPATIBILITY_MODE%"
 ```
 
-| Placeholder              | Value                                                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------- |
-| `%REQ_VERSION%`          | The update request format version, currently `2`.                                        |
-| `%ITEM_ID%`              | The add-on ID.                                                                           |
-| `%ITEM_VERSION%`         | The installed add-on version.                                                            |
-| `%ITEM_MAXAPPVERSION%`   | The add-on's maximum compatible application version, if available.                       |
-| `%ITEM_STATUS%`          | Whether the add-on is enabled, plus incompatibility and blocklist flags when applicable. |
-| `%APP_ID%`               | The application ID.                                                                      |
-| `%APP_VERSION%`          | The application version for which updates are requested.                                 |
-| `%APP_OS%`               | The application's operating system identifier.                                           |
-| `%APP_ABI%`              | The application's binary interface identifier.                                           |
-| `%APP_LOCALE%`           | The application locale.                                                                  |
-| `%CURRENT_APP_VERSION%`  | The version of the currently running application.                                        |
-| `%UPDATE_TYPE%`          | A numeric bitmask describing the reason for the update check and what it requests.       |
-| `%COMPATIBILITY_MODE%`   | The compatibility check mode, one of `normal`, `strict`, or `ignore`.                    |
+<!-- Table -->
+
+{% capture table %}
+
+| Placeholder             | Value                                                                                                                                                                                                                                                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `%REQ_VERSION%`         | The update request format version. The version is `2`.                                                                                                                                                                                                                                                                                                             |
+| `%ITEM_ID%`             | The add-on ID.                                                                                                                                                                                                                                                                                                                                                     |
+| `%ITEM_VERSION%`        | The installed add-on version.                                                                                                                                                                                                                                                                                                                                      |
+| `%ITEM_MAXAPPVERSION%`  | The add-on's maximum compatible Firefox version, if available.                                                                                                                                                                                                                                                                                                     |
+| `%ITEM_STATUS%`         | `userEnabled` or `userDisabled`, followed by any of `incompatible`, `blocklisted`, or `softblocked`, separated by a comma.                                                                                                                                                                                                                                         |
+| `%APP_ID%`              | The Firefox ID.                                                                                                                                                                                                                                                                                                                                                    |
+| `%APP_VERSION%`         | The Firefox version the update is for.                                                                                                                                                                                                                                                                                                                             |
+| `%APP_OS%`              | The Firefox operating system identifier.                                                                                                                                                                                                                                                                                                                           |
+| `%APP_ABI%`             | The Firefox binary interface identifier.                                                                                                                                                                                                                                                                                                                           |
+| `%APP_LOCALE%`          | The Firefox locale.                                                                                                                                                                                                                                                                                                                                                |
+| `%CURRENT_APP_VERSION%` | The version of Firefox the update check is made from.                                                                                                                                                                                                                                                                                                              |
+| `%UPDATE_TYPE%`         | A number combining the reason for the update check:<br>• `1`: user-requested<br>• `2`: new Firefox version detected<br>• `3`: new Firefox version installed<br>• `16`: periodic check<br>• `17`: add-on being installed<br>• `32`: add-on compatibility check<br>• `64`: new add-on version check<br>For example, a periodic check for a new version sends `112`. |
+| `%COMPATIBILITY_MODE%`  | The compatibility check mode, one of `normal`, `strict`, or `ignore`.                                                                                                                                                                                                                                                                                              |
+
+{% endcapture %}
+{% include modules/table.liquid,
+	content: table
+%}
+
+<!-- END: Table -->
+
+For example, when Firefox performs a periodic check for a new version of an enabled extension (combining `16`, `32`, and `64` for `%UPDATE_TYPE%`), the `update_url` above is sent as:
+
+```text
+https://example.com/updates.json?version=1.2.3&firefox=140.0&status=userEnabled&updateType=112&compatMode=normal
+```
 
 {% endcapture %}
 {% include modules/one-column.liquid,
