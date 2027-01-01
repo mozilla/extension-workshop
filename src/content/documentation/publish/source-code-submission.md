@@ -73,6 +73,20 @@ When using npm, yarn, or other package management tools that support it, be sure
 
 Tip: Use a build target relative to the directory containing the source, such as a `dist` subfolder. This makes it easier for the reviewer to locate your extension’s built code.
 
+### Common build reproduction issues
+
+Reviews are often rejected or delayed because the reviewer cannot reproduce the build, or because the rebuilt files do not match the files in the extension. The most common causes are:
+
+- **Incomplete build instructions.** The README omits a command, a required environment variable, or a step that was run manually during development. Test your instructions from a clean copy of the source package before submitting.
+- **Missing or mismatched dependencies.** The source package omits a lockfile, or relies on a package version that has changed since the extension was built. Include the lockfile and confirm that a fresh install reproduces the submitted files.
+- **Different tool versions or operating systems.** The build uses a tool version, OS, shell, or file path convention that differs from the reviewer's environment. State the required versions and OS, and avoid build steps that depend on local paths or case-insensitive filesystems.
+- **Missing source files or private dependencies.** Files that were generated during development, assets fetched from a private location, or packages from a non-public registry are not included. Include everything needed to build, or include the relevant `node_modules` directories as described in [third-party library usage](/documentation/publish/third-party-library-usage/).
+- **Non-deterministic or network-dependent builds.** The build downloads dependencies or tools during the build, embeds timestamps or machine-specific values, or uses a web-based service. Make the build run locally and produce identical output on repeated runs.
+- **Output does not match the submitted package.** The build produces extra files, different minification, or files in different locations. Remove unrelated files from the extension package and confirm that the rebuilt output matches it exactly.
+- **Obfuscated or generated code without source.** Minified, bundled, or generated files are submitted without the readable source and the tool or script that produced them. Provide the source and the build process for every generated file.
+
+If a reviewer reports a build difference, compare the rebuilt output with the submitted package, fix the instructions or source package, and upload a corrected source submission for the affected version.
+
 ### How to upload source code
 
 ::: note
