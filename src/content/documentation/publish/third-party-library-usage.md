@@ -20,6 +20,8 @@ The [Development Practices](/documentation/publish/add-on-policies/#development-
 
 In order for reviewers to verify that these requirements are met, you must provide links to the library source code as part of the AMO submission process. If you don't provide information about third-party libraries and the reviewer cannot evaluate your extension, it may be rejected.
 
+In this policy, "third party" means any library, framework, SDK, or other code that your extension includes and that is not part of your extension's own source code, regardless of who maintains it. For example, an extension built with React includes React as a third-party library, even if the extension developer also contributes to React. If you are unsure whether code counts as third party, include the link and source information in your submission; reviewers can then confirm what is needed.
+
 If your extension uses minified, obfuscated or otherwise machine-generated first-party code, please see [our requirements](/documentation/publish/source-code-submission/) for that.
 
 {% endcapture %}
