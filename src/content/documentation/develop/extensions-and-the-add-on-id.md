@@ -54,7 +54,7 @@ This article describes how add-on IDs are handled for extensions built with WebE
 
 ## Manifest version compatibility
 
-This article applies to both Manifest V2 and Manifest V3 extensions. The difference is that Manifest V3 extensions must set an ID in their manifest, while Manifest V2 extensions can generally rely on AMO to assign one. When you set an ID, use the [`browser_specific_settings`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) key in manifest.json for both manifest versions. Other browsers ignore Firefox's `browser_specific_settings` key, so keep it alongside the manifest keys they require when building a cross-browser extension.
+This article applies to both Manifest V2 and Manifest V3 extensions. The difference is that Manifest V3 extensions must set an ID in their manifest, while Manifest V2 extensions can generally rely on AMO to assign one. When you set an ID, use the [`browser_specific_settings`](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings) key in manifest.json for both manifest versions. Chromium-based browsers ignore this key, and Safari ignores Firefox's `gecko` and `gecko_android` sub-keys, so keep it alongside the manifest keys they require when building a cross-browser extension.
 
 
 ## When do I need an add-on ID?
